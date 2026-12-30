@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: ["./src/**/*.{html,js}"],
+export default {
+  content: ["./index.html", "./src/**/*.{html,js,jsx}"],
   theme: {
     screens: {
       sm: '480px',
@@ -9,13 +9,9 @@ module.exports = {
       xl: '1440px',
     },
     extend: {
-      backgroundImage: {
-        'home-bg': "url('../src/images/Code4CT-homepage.jpg')"
-      },
       colors: {
- primary: "#e38f84"
+        primary: "#e38f84"
       }
-
     }
   },
   plugins: [],

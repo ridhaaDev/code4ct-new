@@ -5,11 +5,10 @@
 
 /* Hamburger Menu */
 .hamburger {
-    cursor: pointer;
-    width: 24px;
-    height: 24px;
-    transition: all 0.25s;
+    display: block;
     position: relative;
+    width: 24px;
+    height: 16px;
 }
 
 .hamburger-top,
@@ -20,9 +19,9 @@
     left: 0;
     width: 24px;
     height: 2px;
-    background: #000;
-    transform: rotate(0);
-    transition: all 0.5s;
+    border-radius: 2px;
+    background: #1e293b;
+    transition: transform 0.3s ease, opacity 0.2s ease;
 }
 
 .hamburger-middle {
@@ -33,33 +32,69 @@
     transform: translateY(14px);
 }
 
-.open {
-    transform: rotate(90deg);
-    transform: translateY(0px);
+.hamburger.open .hamburger-top {
+    transform: translateY(7px) rotate(45deg);
 }
 
-.open .hamburger-top {
-    transform: rotate(45deg) translateY(6px) translate(6px);
+.hamburger.open .hamburger-middle {
+    opacity: 0;
 }
 
-.open .hamburger-middle {
-    display: none;
-}
-
-.open .hamburger-bottom {
-    transform: rotate(-45deg) translateY(6px) translate(-6px);
+.hamburger.open .hamburger-bottom {
+    transform: translateY(7px) rotate(-45deg);
 }
 
 /* Nav links */
-.navLink {
-    display: block;
-    padding: 0 16px;
-    color: #e38f84;
-    font-size: 17px;
-    transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+@layer components {
+    .navLink {
+        @apply relative inline-flex items-center rounded-md px-3 py-2 text-[15px] font-medium text-slate-600 transition-colors duration-200;
+    }
+
+    .navLink:hover,
+    .navLink-active {
+        @apply text-slate-900;
+    }
+
+    .navLink:focus-visible {
+        @apply outline-none ring-2 ring-primary/50;
+    }
+
+    /* Underline that grows in on hover and stays for the current page */
+    .navLink::after {
+        content: "";
+        @apply absolute inset-x-3 -bottom-0.5 h-0.5 origin-center scale-x-0 rounded-full bg-primary transition-transform duration-200;
+    }
+
+    .navLink:hover::after,
+    .navLink-active::after {
+        @apply scale-x-100;
+    }
+
+    .mobileLink {
+        @apply block rounded-lg px-4 py-3 text-left text-base font-medium text-slate-700 transition-colors;
+    }
+
+    .mobileLink:hover {
+        @apply bg-slate-50 text-slate-900;
+    }
+
+    .mobileLink-active {
+        @apply bg-primary/10 text-slate-900;
+    }
 }
 
-.navLink:hover {
-    background-color: #555;
-    color: white;
+/* Hero slideshow: the new image pushes the old one out sideways */
+@keyframes hero-in-right { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes hero-in-left { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes hero-out-left { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+@keyframes hero-out-right { from { transform: translateX(0); } to { transform: translateX(100%); } }
+
+.hero-in-right { animation: hero-in-right 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.hero-in-left { animation: hero-in-left 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.hero-out-left { animation: hero-out-left 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
+.hero-out-right { animation: hero-out-right 0.8s cubic-bezier(0.65, 0, 0.35, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-in-right, .hero-in-left { animation: none; }
+    .hero-out-left, .hero-out-right { animation: none; visibility: hidden; }
 }

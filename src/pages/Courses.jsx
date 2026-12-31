@@ -1,106 +1,176 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import PageBanner from "../components/PageBanner.jsx";
-import { courses } from "../data/courses.js";
-
-const TAX_RATE = 0.15;
-const rand = (amount) => "R" + amount.toFixed(2);
+import QtyStepper from "../components/QtyStepper.jsx";
+import { addToCart, rand, useCart } from "../cart.js";
+import { categories, courses } from "../data/courses.js";
 
 export default function Courses() {
-  const [items, setItems] = useState(courses);
-  const [quantities, setQuantities] = useState({});
+  const [category, setCategory] = useState("All");
+  const [query, setQuery] = useState("");
+  const { quantities, count, subtotal } = useCart();
 
-  const changeQty = (name, change) =>
-    setQuantities((q) => ({ ...q, [name]: Math.max(0, (q[name] || 0) + change) }));
-
-  const remove = (name) => setItems((list) => list.filter((course) => course.name !== name));
-
-  const subtotal = items.reduce(
-    (sum, course) => sum + (course.price || 0) * (quantities[course.name] || 0),
-    0
+  const search = query.trim().toLowerCase();
+  const visible = courses.filter(
+    (course) =>
+      (category === "All" || course.category === category) &&
+      (!search || (course.name + " " + course.desc).toLowerCase().includes(search))
   );
 
-  const totals = [
-    { key: "Subtotal", value: subtotal },
-    { key: "Taxes (15%)", value: subtotal * TAX_RATE },
-    { key: "Total", value: subtotal * (1 + TAX_RATE) },
-  ];
+  const chip = (active) =>
+    `rounded-full border px-4 py-2 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 ${
+      active
+        ? "border-slate-900 bg-slate-900 text-white"
+        : "border-slate-300 bg-white text-slate-600 hover:border-slate-400 hover:text-slate-900"
+    }`;
+
+  // Add to cart, or Enquire for a course without a price yet
+  const action = (course, tone) => {
+    const look =
+      tone === "light"
+        ? "bg-primary text-slate-900 hover:bg-white focus-visible:ring-white focus-visible:ring-offset-slate-900"
+        : "bg-slate-900 text-white hover:bg-slate-700 focus-visible:ring-primary";
+    const base = `rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 ${look}`;
+
+    return course.price === null ? (
+      <Link to="/contact" aria-label={`Enquire about ${course.name}`} className={base}>
+        Enquire<i className="fas fa-arrow-right ml-2"></i>
+      </Link>
+    ) : (
+      <button type="button" onClick={() => addToCart(course.id)} aria-label={`Add ${course.name} to cart`} className={base}>
+        <i className="fas fa-cart-plus mr-2"></i>Add to cart
+      </button>
+    );
+  };
 
   return (
     <>
       <PageBanner title="Courses" />
 
-      <section className="max-w-[60rem] mx-auto p-4 pt-12">
-        <ol>
-          {items.map((course) => {
-            const qty = quantities[course.name] || 0;
-            const hasPrice = course.price !== null;
-
-            return (
-              <li
-                key={course.name}
-                className="group flex min-h-[12rem] mb-12 border border-[#bdc3c7] hover:border-[#3498db]"
+      <section className={`mx-auto max-w-[1280px] px-4 pt-10 lg:px-8 ${count ? "pb-28" : "pb-16"}`}>
+        {/* Filters */}
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+            {["All", ...categories].map((name) => (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={category === name}
+                onClick={() => setCategory(name)}
+                className={chip(category === name)}
               >
-                <div className="flex-1 p-2">
-                  <h4 className="text-[2em] font-bold leading-tight tracking-tight mb-1">
-                    {course.name}
-                  </h4>
-                  <p className="text-lg">{course.desc}</p>
-                  <div className="text-2xl mt-2.5">
-                    Price: {hasPrice ? "R" + course.price : "TBC"}
-                  </div>
-                </div>
+                {name}
+              </button>
+            ))}
+          </div>
 
-                <div className="w-[110px] sm:w-[125px] shrink-0 flex flex-col border-l border-[#bdc3c7] group-hover:border-[#3498db]">
-                  <div className="flex text-[#686868]">
-                    <button
-                      aria-label={`Remove one ${course.name}`}
-                      disabled={!hasPrice}
-                      onClick={() => changeQty(course.name, -1)}
-                      className="w-1/3 py-2 hover:bg-[#3498db] hover:text-[#ecf0f1] disabled:opacity-40"
-                    >
-                      &minus;
-                    </button>
-                    <div className="w-1/3 py-2 text-center">{qty}</div>
-                    <button
-                      aria-label={`Add one ${course.name}`}
-                      disabled={!hasPrice}
-                      onClick={() => changeQty(course.name, 1)}
-                      className="w-1/3 py-2 hover:bg-[#3498db] hover:text-[#ecf0f1] disabled:opacity-40"
-                    >
-                      +
-                    </button>
-                  </div>
-                  <button
-                    onClick={() => remove(course.name)}
-                    className="mt-auto w-full py-2 text-sm bg-[#e74c3c] hover:bg-[#c0392b] text-[#ecf0f1] transition-all duration-200"
-                  >
-                    Remove
-                  </button>
-                  <div className="p-2 text-xl text-right border-t border-[#bdc3c7] text-[#95a5a6] group-hover:bg-[#3498db] group-hover:text-[#ecf0f1] group-hover:border-[#3498db]">
-                    {rand((course.price || 0) * qty)}
-                  </div>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
+          <div className="flex shrink-0 items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-2 transition focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/25 lg:w-72">
+            <i className="fas fa-search text-sm text-slate-400"></i>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search courses..."
+              aria-label="Search courses"
+              className="w-full bg-transparent text-sm text-slate-700 placeholder:text-slate-400 outline-none"
+            />
+          </div>
+        </div>
 
-        <footer className="sticky bottom-0 mb-12 grid grid-cols-2 sm:grid-cols-4 bg-[rgb(0,150,0)] text-black border-t border-[#bdc3c7]">
-          {totals.map((total) => (
-            <div key={total.key} className="group/total p-2 leading-tight border-r border-[#bdc3c7]">
-              <div className="text-lg text-[#bdc3c7] group-hover/total:text-[#333] transition-all duration-200">
-                {total.key}
-              </div>
-              <div className="text-2xl sm:text-[2em]">{rand(total.value)}</div>
-            </div>
-          ))}
-          <div className="flex items-center justify-end">
-            <button className="bg-[#bdc3c7] hover:bg-primary hover:text-[#ecf0f1] px-3 py-2 transition-all duration-200">
-              Checkout
+        <p className="mt-6 text-sm text-slate-500" aria-live="polite">
+          {visible.length} {visible.length === 1 ? "course" : "courses"}
+        </p>
+
+        {/* Catalogue */}
+        {visible.length === 0 ? (
+          <div className="mt-6 rounded-xl border border-dashed border-slate-300 p-12 text-center">
+            <p className="font-semibold text-slate-900">No courses match that search</p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setCategory("All");
+              }}
+              className="mt-3 text-sm font-medium text-slate-600 underline underline-offset-4 hover:text-slate-900"
+            >
+              Clear filters
             </button>
           </div>
-        </footer>
+        ) : (
+          <ul className="mt-4 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {visible.map((course) => {
+              const qty = quantities[course.id] || 0;
+              const hasPrice = course.price !== null;
+
+              return (
+                <li
+                  key={course.id}
+                  className={`group relative flex flex-col overflow-hidden rounded-xl border bg-white p-5 transition-shadow hover:shadow-lg hover:shadow-slate-900/5 ${
+                    qty ? "border-primary ring-1 ring-primary" : "border-slate-200"
+                  }`}
+                >
+                  <div className="flex min-h-[22px] items-center justify-between gap-3">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+                      {course.category}
+                    </span>
+                    {qty > 0 && (
+                      <span className="rounded-full bg-primary/15 px-2.5 py-0.5 text-xs font-semibold text-[#a0483c]">
+                        <i className="fas fa-check mr-1"></i>In cart
+                      </span>
+                    )}
+                  </div>
+
+                  <h3 className="mt-2 text-lg font-semibold leading-snug text-slate-900">{course.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{course.desc}</p>
+
+                  <div className="mt-auto flex min-h-[62px] items-center justify-between gap-3 pt-5">
+                    <div className="text-xl font-bold text-slate-900">
+                      {hasPrice ? rand(course.price) : <span className="text-base font-semibold text-slate-500">Price TBC</span>}
+                    </div>
+
+                    {qty ? (
+                      <QtyStepper id={course.id} name={course.name} qty={qty} />
+                    ) : (
+                      // Touch screens cannot hover, so they get the action in place
+                      <span className="[@media(hover:hover)]:hidden">{action(course, "dark")}</span>
+                    )}
+                  </div>
+
+                  {/* Slides up over the price row on hover or keyboard focus */}
+                  {!qty && (
+                    <div className="absolute inset-x-0 bottom-0 hidden h-[82px] translate-y-full items-center justify-between gap-3 bg-slate-900 px-5 transition-transform duration-300 ease-out group-hover:translate-y-0 group-focus-within:translate-y-0 motion-reduce:transition-none [@media(hover:hover)]:flex">
+                      <div className="text-xl font-bold text-white">
+                        {hasPrice ? rand(course.price) : <span className="text-base font-semibold text-slate-300">Price TBC</span>}
+                      </div>
+                      {action(course, "light")}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        )}
       </section>
+
+      {/* Cart bar: appears once something is in the cart */}
+      {count > 0 && (
+        <div className="fixed inset-x-0 bottom-4 z-40 flex justify-center px-4 pointer-events-none">
+          <div className="pointer-events-auto flex w-full max-w-xl items-center justify-between gap-4 rounded-2xl bg-slate-900 py-3 pl-5 pr-3 text-white shadow-2xl shadow-slate-900/30">
+            <div className="leading-tight">
+              <div className="text-sm text-slate-300">
+                {count} {count === 1 ? "place" : "places"} in your cart
+              </div>
+              <div className="text-lg font-bold tabular-nums">{rand(subtotal)}</div>
+            </div>
+            <Link
+              to="/cart"
+              className="shrink-0 rounded-xl bg-primary px-5 py-3 text-sm font-bold text-slate-900 transition-colors hover:bg-white"
+            >
+              View cart<i className="fas fa-arrow-right ml-2"></i>
+            </Link>
+          </div>
+        </div>
+      )}
     </>
   );
 }

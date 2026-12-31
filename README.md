@@ -14,7 +14,8 @@ Pushing to `main` builds the site and deploys it to GitHub Pages
 
 ## Layout
 
-- `src/pages` - Home, About, Courses, Portfolio, Contact
+- `src/pages` - Home, About, Courses, Cart, Portfolio, Contact
+- `src/cart.js` - the cart, saved in localStorage
 - `src/components` - navbar, footer and the sections shared between pages
 - `src/data/courses.js` - the course list shown on the Courses page
 - `public/images` - all images

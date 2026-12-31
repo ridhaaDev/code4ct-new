@@ -138,7 +138,7 @@ export default function Home() {
         <div className="block lg:flex">
           <div className="w-full lg:w-1/2 space-y-4">
             <SectionHeading title="Who we are?" />
-            <p className="font-bold">
+            <p className="text-lg font-semibold leading-snug text-slate-900">
               Code for Cape Town (Code4CT) is a programme that introduces young
               girls to basic web building skills and exposes them to
               opportunities in the Information and Communication Technologies
@@ -163,7 +163,7 @@ export default function Home() {
             </p>
             <Link
               to="/about"
-              className="inline-block border border-slate-400 py-1 px-4 rounded-lg text-slate-400"
+              className="inline-block rounded-lg border border-slate-300 px-5 py-2 text-sm font-semibold text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900"
             >
               Read More
             </Link>
@@ -184,13 +184,16 @@ export default function Home() {
 
       <section
         id="skills-learning"
-        className="w-full text-center flex flex-col bg-black text-white p-4 lg:px-[200px] lg:py-[100px] lg:flex-row"
+        className="w-full bg-black px-4 py-16 text-center text-white grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:px-[200px] lg:py-[100px]"
       >
         {skills.map((skill) => (
-          <div key={skill.title} className="lg:flex-1">
-            <img src={skill.img} alt="" className="max-w-[150px] mx-auto" />
-            <h3 className="font-bold mt-2">{skill.title}</h3>
-            <p className="p-1">{skill.text}</p>
+          <div key={skill.title}>
+            {/* Same-height box so the four titles line up whatever the icon's shape */}
+            <div className="flex h-[120px] items-center justify-center">
+              <img src={skill.img} alt="" className="max-h-full max-w-[120px]" />
+            </div>
+            <h3 className="mt-5 text-lg font-semibold">{skill.title}</h3>
+            <p className="mx-auto mt-2 max-w-[18rem] text-sm leading-relaxed text-white/75">{skill.text}</p>
           </div>
         ))}
       </section>
@@ -200,7 +203,7 @@ export default function Home() {
         <div>
           <SectionHeading title="Our awesome portfolio" />
 
-          <p className="py-2">
+          <p className="max-w-prose pb-6">
             Over the past 3 years, Code for Cape Town has reached over 600 young
             women with coding and social innovation. Not only have they been
             exposed to coding but they have also done careers and life skills

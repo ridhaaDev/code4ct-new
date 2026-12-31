@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import PageBanner from "../components/PageBanner.jsx";
+import PageTitle from "../components/PageTitle.jsx";
 import QtyStepper from "../components/QtyStepper.jsx";
 import { addToCart, rand, useCart } from "../cart.js";
 import { categories, courses } from "../data/courses.js";
@@ -45,7 +45,7 @@ export default function Courses() {
 
   return (
     <>
-      <PageBanner title="Courses" />
+      <PageTitle title="Courses" />
 
       <section className={`mx-auto max-w-[1280px] px-4 pt-10 lg:px-8 ${count ? "pb-28" : "pb-16"}`}>
         {/* Filters */}

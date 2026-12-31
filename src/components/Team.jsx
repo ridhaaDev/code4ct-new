@@ -32,20 +32,24 @@ export default function Team() {
     <section id="meet-our-team" className="p-4 lg:px-[200px] lg:py-[100px]">
       <SectionHeading title="Meet our team" />
 
-      <p className="p-2">
+      <p className="max-w-prose pb-8">
         Code4CT is a diverse company made up of strong-minded individuals. Our
         core team consists of:
       </p>
 
       {/* 4 People */}
-      <div className="flex flex-wrap xl:grid xl:grid-cols-2 gap-4">
+      <div className="grid gap-x-10 gap-y-10 md:grid-cols-2">
         {people.map((person) => (
-          <div key={person.name} className="flex flex-col lg:flex-row lg:gap-4">
-            <img src={person.img} alt={person.name} className="max-w-[250px] rounded-lg" />
-            <div className="max-w-[200px]">
-              <h2 className="text-xl font-bold">{person.name}</h2>
-              <p className="italic">{person.role}</p>
-              <p>{person.bio}</p>
+          <div key={person.name} className="flex gap-5">
+            <img
+              src={person.img}
+              alt={person.name}
+              className="h-40 w-28 shrink-0 rounded-lg object-cover object-top sm:h-48 sm:w-36"
+            />
+            <div>
+              <h3 className="text-lg font-semibold leading-snug text-slate-900">{person.name}</h3>
+              <p className="mt-0.5 text-sm font-medium text-slate-500">{person.role}</p>
+              <p className="mt-3 text-[15px] leading-relaxed">{person.bio}</p>
             </div>
           </div>
         ))}

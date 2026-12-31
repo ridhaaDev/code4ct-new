@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import PageBanner from "../components/PageBanner.jsx";
+import PageTitle from "../components/PageTitle.jsx";
 import SectionHeading from "../components/SectionHeading.jsx";
 import Companies from "../components/Companies.jsx";
 
@@ -72,15 +72,15 @@ export default function Portfolio() {
 
   return (
     <>
-      <PageBanner title="Portfolio" />
+      <PageTitle title="Portfolio" />
 
       {/* Portfolio heading */}
       <section className="p-4 pt-12 space-y-4 lg:px-[200px]">
         <SectionHeading title="Our Awesome Portfolio" center />
-        <p className="text-center text-lg">
-          Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
-          eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad
-          minim veniam.
+        <p className="mx-auto max-w-prose text-center text-lg">
+          A look at Code4CT in action: learners building their first websites,
+          working through design challenges in teams and meeting people from
+          the tech industry.
         </p>
       </section>
 

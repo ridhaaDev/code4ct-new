@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Site-wide text defaults: dark slate instead of pure black, with smoother rendering */
+@layer base {
+    body {
+        @apply text-slate-700 antialiased;
+    }
+}
+
 
 /* Hamburger Menu */
 .hamburger {
@@ -97,4 +104,19 @@
 @media (prefers-reduced-motion: reduce) {
     .hero-in-right, .hero-in-left { animation: none; }
     .hero-out-left, .hero-out-right { animation: none; visibility: hidden; }
+}
+
+/* Partner logo strip: steady leftward scroll that fades out at both edges */
+@keyframes logo-strip { to { transform: translateX(-50%); } }
+
+.logo-strip {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.logo-strip-track { animation: logo-strip 50s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    .logo-strip { -webkit-mask-image: none; mask-image: none; }
+    .logo-strip-track { animation: none; }
 }

@@ -9,6 +9,10 @@ export default {
       xl: '1440px',
     },
     extend: {
+      fontFamily: {
+        // Bundled with the site (see main.jsx); the rest are fallbacks while it loads
+        sans: ['"Inter Variable"', "ui-sans-serif", "system-ui", "sans-serif"],
+      },
       colors: {
         primary: "#e38f84"
       }

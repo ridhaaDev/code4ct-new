@@ -46,7 +46,7 @@ export default function CountingStats() {
         <div key={stat.label} className="flex flex-col gap-y-2">
           <div className="h-1 w-14 bg-primary"></div>
           <div className="text-3xl font-bold tabular-nums">{value(stat)}</div>
-          <div>{stat.label}</div>
+          <div className="text-sm text-white/75">{stat.label}</div>
         </div>
       ))}
     </section>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import PageBanner from "../components/PageBanner.jsx";
+import PageTitle from "../components/PageTitle.jsx";
 import QtyStepper from "../components/QtyStepper.jsx";
 import { clearCart, rand, removeFromCart, useCart } from "../cart.js";
 
@@ -10,7 +10,7 @@ export default function Cart() {
 
   return (
     <>
-      <PageBanner title="Cart" />
+      <PageTitle title="Cart" />
 
       <section className="mx-auto max-w-[1100px] px-4 py-10 lg:px-8">
         {lines.length === 0 ? (
